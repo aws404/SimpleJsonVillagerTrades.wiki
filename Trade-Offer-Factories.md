@@ -1,5 +1,5 @@
-# Trade Offer Factories
-Trade offer factories define what a trade should be. In JSON they are represented by a JSON Object, for example:
+# Trade Offer Factory Types
+Trade offer factories define how a merchants trade should be generated. In JSON they are represented by a JSON Object, for example:
 ```json
 {
   "type": "...",
@@ -8,12 +8,12 @@ Trade offer factories define what a trade should be. In JSON they are represente
 }
 ```
 With the `type` being one of the following:
-## Default Offer Types
+## Vanilla Offer Factory Types
 These are the offers used by the base game, if you wish to keep things as 'vanilla feeling' as possible, you should probably restrict yourself to these.
 
 ### `minecraft:buy_for_one_emerald` (`price`x `item` = 1x Emerald)
 This offer type allows players to give the merchant x number of items, in exchange for one emerald.   
-Example:
+#### Example:
 ```json
 {
   "type": "minecraft:buy_for_one_emerald",
@@ -26,7 +26,7 @@ Example:
 
 ### `minecraft:sell_item` (`price`x Emerald = `count`x `item`)
 This offer type allows players to give the merchant x emeralds for y items.   
-Example:
+#### Example:
 ```json
 {
   "type": "minecraft:sell_item",
@@ -39,14 +39,47 @@ Example:
 ```
 
 ### `minecraft:sell_suspicious_stew` (1x Emerald = 1x Suspicious Stew (`effect`))
+This offer type allows merchants to sell a suspicous stew with a defined potion effect.
+#### Example:
+```json
+{
+  "type": "minecraft:sell_suspicious_stew",
+  "effect": "minecraft:night_vision",
+  "duration": 200,
+  "experience": 2
+}
+```
 
 ### `minecraft:process_item` (`price`x Emeralds + `second_count`x `item` = `sell_count`x `sell_item`)
+This offer type is intended to transform one item into another at the cost of emeralds.  
+#### Example:
+```json
+{
+  "type": "minecraft:process_item",
+  "price": 1,
+  "item": "minecraft:gravel",
+  "second_count": 10,
+  "sell_item":"minecraft:flint",
+  "sell_count": 10
+}
+```
 
 ### `minecraft:sell_enchanted_tool` ((`base_price` + Enchantment Level Extra)x Emeralds = 1x `item` (Randomly Enchanted))
+This offer type allows players to buy a randomly enchanted tool, with prices scaled by the enchantment levels.
+#### Example:
+```json
+{
+  "type": "minecraft:sell_enchanted_tool",
+  "item": "minecraft:iron_shovel",
+  "base_price": 10,
+  "max_uses": 12,
+  "experience": 2
+}
+```
 
 ### `minecraft:type_aware_buy_for_one_emerald` (`count`x `map[VillagerType]`= 1x Emerald)
 This offer type allows players to sell an item which is determined by the villager type, in exchange for one emerald.   
-Example:
+#### Example:
 ```json
 {
   "type": "minecraft:type_aware_buy_for_one_emerald",
@@ -66,10 +99,19 @@ Example:
 ```
 
 ### `minecraft:set_potion_holding_item` (`price`x Emeralds + `second_count`x `arrow` = `sell_count`x `tipped_arrow` (Random Potion Effect))
+This offer type is intended for selling tipped arrows.
+#### Example:
+```json
+{
+  "type": "minecraft:set_potion_holding_item",
+  "second_count": 6,
+  "price": 10
+}
+```
 
 ### `minecraft:enchant_book` (Enchantment Scaled Cost x Emeralds + 1x Book = 1x Enchanted Book (Randomly Enchanted))
 This offer type allows players to buy a randomly enchanted book in exchange for 1x book plus a number of emeralds scaled to the level of the enchantments.   
-Example:
+#### Example:
 ```json
 {
   "type": "minecraft:enchant_book",
@@ -78,14 +120,38 @@ Example:
 ```
 
 ### `minecraft:sell_map` (`price`x Emeralds + 1x Compass = 1x Exploration Map)
+This offer allows merchants to sell Exploration maps with defined properties.  
+#### Example:
+```json
+{
+  "type": "minecraft:sell_map",
+  "price": 10,
+  "feature": "minecraft:mineshaft",
+  "icon": "blue_marker",
+  "max_uses": 1,
+  "experience": 10
+}
+```
+
 ### `minecraft:sell_dyed_armor` (`price`x Emeralds = 1x `item` (Randomly Dyed))
+This offer allows merchants to sell randomly dyed leather armor.
+#### Example:
+```json
+{
+  "type": "minecraft:sell_dyed_armor",
+  "item": "minecraft:leather_helmet",
+  "price": 16,
+  "max_uses": 2,
+  "experience": 12
+}
+```
 
 ## Extra Offer Types
 These are extra offer types built into SJVT to allow for extra functionality.
 
 ### `sjvt:sell_item_for_items` (`buy_1` + `buy_2` = `sell`)
-This offer type can be used to create just about any custom trade.   
-Example:
+This offer type can be used to create just about any custom trade. The items are parsed as NBT and transformed into an `ItemStack`, note that this means if no `Count` is defined, `0` is assumed.   
+#### Example:
 ```json
 {
   "type": "sjvt:sell_item_for_items",
@@ -98,6 +164,113 @@ Example:
     "Count": 3
   },
   "sell": "minecraft:netherite_ingot",
+  "max_uses": 10,
+  "experience": 2
+}
+```
+
+### `sjvt:type_aware_sell_item_for_items` (`buy_1[VillagerType]` + `buy_2[VillagerType]` = `sell[VillagerType]`)
+Simmilar to above, however gives the ability to dynamically change in regards to villager type.
+#### Example:
+```json
+{
+  "type": "sjvt:type_aware_sell_item_for_items",
+  "buy_1": {
+    "minecraft:desert": {
+      "id": "minecraft:cactus",
+      "Count": 1
+    },
+    "minecraft:jungle": {
+      "id": "minecraft:vine",
+      "Count": 1
+    },
+    "minecraft:plains": {
+      "id": "minecraft:grass",
+      "Count": 1
+    },
+    "minecraft:savanna": {
+      "id": "minecraft:dead_bush",
+      "Count": 1
+    },
+    "minecraft:snow": {
+      "id": "minecraft:spruce_sapling",
+      "Count": 1
+    },
+    "minecraft:swamp": {
+      "id": "minecraft:lily_pad",
+      "Count": 1
+    },
+    "minecraft:taiga": {
+      "id": "minecraft:fern",
+      "Count": 1
+    }
+  },
+  "sell": {
+    "minecraft:desert": {
+      "id": "minecraft:cactus",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Desert Cactus\"}"
+        }
+      }
+    },
+    "minecraft:jungle": {
+      "id": "minecraft:vine",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Jungle Vines\"}"
+        }
+      }
+    },
+    "minecraft:plains": {
+      "id": "minecraft:grass",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Plains Grass\"}"
+        }
+      }
+    },
+    "minecraft:savanna": {
+      "id": "minecraft:dead_bush",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Savanna Bush\"}"
+        }
+      }
+    },
+    "minecraft:snow": {
+      "id": "minecraft:spruce_sapling",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Snowy Sapling\"}"
+        }
+      }
+    },
+    "minecraft:swamp": {
+      "id": "minecraft:lily_pad",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Swampy Lily Pad\"}"
+        }
+      }
+    },
+    "minecraft:taiga": {
+      "id": "minecraft:fern",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Taiga Fern\"}"
+        }
+      }
+    }
+  },
+  "count": 3,
   "max_uses": 10,
   "experience": 2
 }
