@@ -1,5 +1,4 @@
-# Trade Offer Factory Types
-Trade offer factories define how a merchants trade should be generated. In JSON they are represented by a JSON Object, for example:
+Trade offer factories define how a merchant trades should be generated. In JSON they are represented by a JSON Object, for example:
 ```json
 {
   "type": "...",
