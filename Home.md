@@ -1,1 +1,1 @@
-Welcome to the SimpleJsonVillagerTrades wiki! To get started, see [Trade-Offer-JSON-Files](./Trade-Offer-JSON-Files). For an example data pack, see the [example testmod](https://github.com/aws404/SimpleJsonVillagerTrades/tree/1.18/src/testmod/resources). 
+Welcome to the SimpleJsonVillagerTrades wiki! To get started, see [Trade Offer JSON Files](./Trade-Offer-JSON-Files). For an example data pack, see the [example testmod](https://github.com/aws404/SimpleJsonVillagerTrades/tree/1.18/src/testmod/resources). 
