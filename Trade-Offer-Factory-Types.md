@@ -84,7 +84,7 @@ This offer type allows merchants to sell a suspicous stew with a defined potion 
 ### `minecraft:process_item` 
 **`price`x Emeralds + `second_count`x `item` = `sell_count`x `sell_item`**  
 This offer type is intended to transform one item into another at the cost of emeralds.  
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:process_item",
@@ -252,13 +252,13 @@ This offer allows merchants to sell randomly dyed leather armor.
 
 ***
 
-
 ## Extra Offer Types
 These are extra offer types built into SJVT to allow for extra functionality.
 
-### `sjvt:sell_item_for_items` (`buy_1` + `buy_2` = `sell`)
+### `sjvt:sell_item_for_items` 
+**`buy_1` + `buy_2` = `sell`**  
 This offer type can be used to create just about any custom trade. The items are parsed as NBT and transformed into an `ItemStack`, note that this means if no `Count` is defined, `0` is assumed.   
-#### Example:
+#### Example
 ```json
 {
   "type": "sjvt:sell_item_for_items",
@@ -272,47 +272,49 @@ This offer type can be used to create just about any custom trade. The items are
   },
   "sell": "minecraft:netherite_ingot",
   "max_uses": 10,
-  "experience": 2
+  "experience": 8
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `buy_1` | Identifier/Item NBT | The first input item | - |
+| `buy_2` | Identifier/Item NBT | The second input item | `minecraft:air` |
+| `sell` | Identifier/Item NBT | The output item | - |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
+
+***
 
 ### `sjvt:type_aware_sell_item_for_items` (`buy_1[VillagerType]` + `buy_2[VillagerType]` = `sell[VillagerType]`)
 Simmilar to above, however gives the ability to dynamically change in regards to villager type.
-#### Example:
+#### Example
 ```json
 {
   "type": "sjvt:type_aware_sell_item_for_items",
   "buy_1": {
-    "minecraft:desert": {
-      "id": "minecraft:cactus",
-      "Count": 1
-    },
-    "minecraft:jungle": {
-      "id": "minecraft:vine",
-      "Count": 1
-    },
-    "minecraft:plains": {
-      "id": "minecraft:grass",
-      "Count": 1
-    },
-    "minecraft:savanna": {
-      "id": "minecraft:dead_bush",
-      "Count": 1
-    },
-    "minecraft:snow": {
-      "id": "minecraft:spruce_sapling",
-      "Count": 1
-    },
-    "minecraft:swamp": {
-      "id": "minecraft:lily_pad",
-      "Count": 1
-    },
-    "minecraft:taiga": {
-      "id": "minecraft:fern",
-      "Count": 1
-    }
+    "default": "minecraft:grass",
+    "minecraft:desert": "minecraft:cactus",
+    "minecraft:jungle": "minecraft:vine",
+    "minecraft:savanna": "minecraft:dead_bush",
+    "minecraft:snow": "minecraft:spruce_sapling",
+    "minecraft:swamp": "minecraft:lily_pad",
+    "minecraft:taiga": "minecraft:fern"
+  },
+  "buy_2": {
+    "default": "minecraft:emerald",
+    "minecraft:desert": "minecraft:gold_ingot"
   },
   "sell": {
+    "default": {
+      "id": "minecraft:grass",
+      "Count": 1,
+      "tag": {
+        "display": {
+          "Name": "{\"text\":\"Plains Grass\"}"
+        }
+      }
+    },
     "minecraft:desert": {
       "id": "minecraft:cactus",
       "Count": 1,
@@ -328,15 +330,6 @@ Simmilar to above, however gives the ability to dynamically change in regards to
       "tag": {
         "display": {
           "Name": "{\"text\":\"Jungle Vines\"}"
-        }
-      }
-    },
-    "minecraft:plains": {
-      "id": "minecraft:grass",
-      "Count": 1,
-      "tag": {
-        "display": {
-          "Name": "{\"text\":\"Plains Grass\"}"
         }
       }
     },
@@ -377,8 +370,15 @@ Simmilar to above, however gives the ability to dynamically change in regards to
       }
     }
   },
-  "count": 3,
   "max_uses": 10,
   "experience": 2
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `buy_1` | VillagerTypeMap (Identifier/Item NBT) | A map of villager types to the first input items | - |
+| `buy_2` | VillagerTypeMap (Identifier/Item NBT) | A map of villager types to the second input items | `minecraft:air` |
+| `sell` | VillagerTypeMap (Identifier/Item NBT) | A map of villager types to output items | - |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
