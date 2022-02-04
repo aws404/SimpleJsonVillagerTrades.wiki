@@ -12,7 +12,7 @@ These are the offers used by the base game, if you wish to keep things as 'vanil
 
 ### `minecraft:buy_for_one_emerald` (`price`x `item` = 1x Emerald)
 This offer type allows players to give the merchant x number of items, in exchange for one emerald.   
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:buy_for_one_emerald",
@@ -22,10 +22,17 @@ This offer type allows players to give the merchant x number of items, in exchan
   "experience": 2
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `item` | Identifier | The identifier of the input item | - |
+| `price` | int | The amount required of `item` | 1 |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
 
 ### `minecraft:sell_item` (`price`x Emerald = `count`x `item`)
 This offer type allows players to give the merchant x emeralds for y items.   
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:sell_item",
@@ -36,10 +43,18 @@ This offer type allows players to give the merchant x emeralds for y items.
   "experience": 1
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `item` | Identifier | The identifier of the output item | - |
+| `count` | int | The amount sold of `item` | 1 |
+| `price` | int | The number of emeralds required per trade | 1 |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
 
 ### `minecraft:sell_suspicious_stew` (1x Emerald = 1x Suspicious Stew (`effect`))
 This offer type allows merchants to sell a suspicous stew with a defined potion effect.
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:sell_suspicious_stew",
@@ -48,6 +63,12 @@ This offer type allows merchants to sell a suspicous stew with a defined potion 
   "experience": 2
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `effect` | Identifier | The identifier of the stew's status effect | - |
+| `duration` | int | The duration the effect should last (ticks)  | - |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
 
 ### `minecraft:process_item` (`price`x Emeralds + `second_count`x `item` = `sell_count`x `sell_item`)
 This offer type is intended to transform one item into another at the cost of emeralds.  
@@ -62,10 +83,20 @@ This offer type is intended to transform one item into another at the cost of em
   "sell_count": 10
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `item` | Identifier | The identifier of the second input item | - |
+| `second_count` | int | The amount required of `item` | 1 |
+| `price` | int | The number of emeralds required per trade | 1 |
+| `sell_item` | Identifier | The identifier of the output item | - |
+| `sell_count` | int | The output amount of `sell_item` | 1 |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
 
 ### `minecraft:sell_enchanted_tool` ((`base_price` + Enchantment Level Extra)x Emeralds = 1x `item` (Randomly Enchanted))
 This offer type allows players to buy a randomly enchanted tool, with prices scaled by the enchantment levels.
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:sell_enchanted_tool",
@@ -75,10 +106,18 @@ This offer type allows players to buy a randomly enchanted tool, with prices sca
   "experience": 2
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `item` | Identifier | The identifier of the tool | - |
+| `base_price` | int | The minimum number of emeralds per trade (this number is further scaled up by the enchantement levels)  | - |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
+| `price_multiplier` | float | The mulitplier used to scale high-demand extra cost | 0.05 |
 
 ### `minecraft:type_aware_buy_for_one_emerald` (`count`x `map[VillagerType]`= 1x Emerald)
 This offer type allows players to sell an item which is determined by the villager type, in exchange for one emerald.   
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:type_aware_buy_for_one_emerald",
@@ -96,10 +135,17 @@ This offer type allows players to sell an item which is determined by the villag
   "experience": 2
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `items` | VillagerTypeMap (Identifier) | A map of villager types to item identifiers | - |
+| `count` | int | The number of the selected input item required for the trade | 1 |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
 
 ### `minecraft:set_potion_holding_item` (`price`x Emeralds + `second_count`x `arrow` = `sell_count`x `tipped_arrow` (Random Potion Effect))
 This offer type is intended for selling tipped arrows.
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:set_potion_holding_item",
@@ -107,6 +153,16 @@ This offer type is intended for selling tipped arrows.
   "price": 10
 }
 ```
+#### Options
+| Name | Type | Description | Default |
+| ---- | ---- | ----------- | ------- |
+| `arrow` | Identifier | The input item's identifier | `minecraft:arrow` |
+| `second_count` | int | The number of `arrow` required for the trade | 1 |
+| `tipped_arrow` | Identifier | The output (potion holding) item's identifier | `minecraft:tipped_arrow` |
+| `sell_count` | int | The number of `tipped_arrow` outputed from the trade | `second_count` |
+| `price` | int | The number of emeralds required per trade | 1 |
+| `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
+| `experience` | int | The experience that the villager will gain per trade | 2 |
 
 ### `minecraft:enchant_book` (Enchantment Scaled Cost x Emeralds + 1x Book = 1x Enchanted Book (Randomly Enchanted))
 This offer type allows players to buy a randomly enchanted book in exchange for 1x book plus a number of emeralds scaled to the level of the enchantments.   
