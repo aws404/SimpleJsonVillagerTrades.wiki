@@ -13,7 +13,7 @@ With the `type` being one of the following:
 | ---------- | -------------- | ----------- |
 | [`minecraft:buy_for_one_emerald`](#minecraftbuy_for_one_emerald) | `price`x `item` = 1x Emerald | This offer type allows players to give the merchant x number of items, in exchange for one emerald. |
 | [`minecraft:sell_item`](#minecraftsell_item) | `price`x Emerald = `count`x `item` | This offer type allows players to give the merchant x emeralds for y items. |
-| [`minecraft:sell_suspicious_stew`](#minecraftsell_suspicious_stew`) | 1x Emerald = 1x Suspicious Stew (`effect`) | This offer type allows merchants to sell a suspicous stew with a defined potion effect. |
+| [`minecraft:sell_suspicious_stew`](#minecraftsell_suspicious_stew) | 1x Emerald = 1x Suspicious Stew (`effect`) | This offer type allows merchants to sell a suspicous stew with a defined potion effect. |
 | [`minecraft:process_item`](#minecraftprocess_item) | `price`x Emeralds + `second_count`x `item` = `sell_count`x `sell_item` | This offer type is intended to transform one item into another at the cost of emeralds. |
 | [`minecraft:sell_enchanted_tool`](#minecraftsell_enchanted_tool) | (`base_price` + Enchantment Scaled Extra)x Emeralds = 1x `item` (Randomly Enchanted) | This offer type allows players to buy a randomly enchanted tool, with prices scaled by the enchantment levels. |
 | [`minecraft:type_aware_buy_for_one_emerald`](#minecrafttype_aware_buy_for_one_emerald) | `count`x `items[VillagerType]`= 1x Emerald | This offer type allows players to sell an item which is determined by the villager type, in exchange for one emerald. |
