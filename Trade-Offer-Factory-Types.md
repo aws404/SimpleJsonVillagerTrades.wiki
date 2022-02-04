@@ -286,7 +286,8 @@ This offer type can be used to create just about any custom trade. The items are
 
 ***
 
-### `sjvt:type_aware_sell_item_for_items` (`buy_1[VillagerType]` + `buy_2[VillagerType]` = `sell[VillagerType]`)
+### `sjvt:type_aware_sell_item_for_items` 
+**`buy_1[VillagerType]` + `buy_2[VillagerType]` = `sell[VillagerType]`**  
 Simmilar to above, however gives the ability to dynamically change in regards to villager type.
 #### Example
 ```json
