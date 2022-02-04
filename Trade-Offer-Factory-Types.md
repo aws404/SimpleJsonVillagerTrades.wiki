@@ -190,7 +190,7 @@ This offer type is intended for selling tipped arrows.
 ### `minecraft:enchant_book` 
 **Enchantment Scaled Cost x Emeralds + 1x Book = 1x Enchanted Book (Randomly Enchanted)**  
 This offer type allows players to buy a randomly enchanted book in exchange for 1x book plus a number of emeralds scaled to the level of the enchantments.   
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:enchant_book",
@@ -207,7 +207,7 @@ This offer type allows players to buy a randomly enchanted book in exchange for 
 ### `minecraft:sell_map` 
 **`price`x Emeralds + 1x Compass = 1x Exploration Map**  
 This offer allows merchants to sell Exploration maps with defined properties.  
-#### Example:
+#### Example
 ```json
 {
   "type": "minecraft:sell_map",
