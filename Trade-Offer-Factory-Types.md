@@ -7,6 +7,23 @@ Trade offer factories define how a merchant trades should be generated. In JSON 
 }
 ```
 With the `type` being one of the following:
+
+## Overview
+| Identifier                                 | Basic Overview                                                                                    | Description |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------- | ----------- |
+| `minecraft:buy_for_one_emerald`            | `price`x `item` = 1x Emerald                                                                      | This offer type allows players to give the merchant x number of items, in exchange for one emerald. |
+| `minecraft:sell_item`                      | `price`x Emerald = `count`x `item`                                                                | This offer type allows players to give the merchant x emeralds for y items. |
+| `minecraft:sell_suspicious_stew`           | 1x Emerald = 1x Suspicious Stew (`effect`)                                                        | This offer type allows merchants to sell a suspicous stew with a defined potion effect. |
+| `minecraft:process_item`                   | `price`x Emeralds + `second_count`x `item` = `sell_count`x `sell_item`                            | This offer type is intended to transform one item into another at the cost of emeralds. |
+| `minecraft:sell_enchanted_tool`            | (`base_price` + Enchantment Scaled Extra)x Emeralds = 1x `item` (Randomly Enchanted)              | This offer type allows players to buy a randomly enchanted tool, with prices scaled by the enchantment levels. |
+| `minecraft:type_aware_buy_for_one_emerald` | `count`x `items[VillagerType]`= 1x Emerald                                                        | This offer type allows players to sell an item which is determined by the villager type, in exchange for one emerald. |
+| `minecraft:set_potion_holding_item`        | `price`x Emeralds + `second_count`x `arrow` = `sell_count`x `tipped_arrow` (Random Potion Effect) | This offer type is intended for selling tipped arrows. |
+| `minecraft:enchant_book`                   | Enchantment Scaled Cost x Emeralds + 1x Book = 1x Enchanted Book (Randomly Enchanted)             | This offer type allows players to buy a randomly enchanted book in exchange for 1x book plus a number of emeralds scaled to the level of the enchantments. |
+| `minecraft:sell_map`                       | `price`x Emeralds + 1x Compass = 1x Exploration Map                                               | This offer allows merchants to sell Exploration maps with defined properties. |
+| `minecraft:sell_dyed_armor`                | `price`x Emeralds = 1x `item` (Randomly Dyed)                                                     | This offer allows merchants to sell randomly dyed leather armor. |
+| `sjvt:sell_item_for_items`                 | `buy_1` + `buy_2` = `sell`                                                                        | This offer type can be used to create just about any custom trade. |
+| `sjvt:type_aware_sell_item_for_items`      | `buy_1[VillagerType]` + `buy_2[VillagerType]` = `sell[VillagerType]`                              | Simmilar to above, however gives the ability to dynamically change trade items in regards to villager type. |
+
 ## Vanilla Offer Factory Types
 These are the offers used by the base game, if you wish to keep things as 'vanilla feeling' as possible, you should probably restrict yourself to these.
 
@@ -257,7 +274,7 @@ These are extra offer types built into SJVT to allow for extra functionality.
 
 ### `sjvt:sell_item_for_items` 
 **`buy_1` + `buy_2` = `sell`**  
-This offer type can be used to create just about any custom trade. The items are parsed as NBT and transformed into an `ItemStack`, note that this means if no `Count` is defined, `0` is assumed.   
+This offer type can be used to create just about any custom trade. The items are either paresed as a regular item is a string or parsed as NBT and loaded as a stack is an object. (Note: that this means if no `Count` is defined, `0` is assumed)   
 #### Example
 ```json
 {
@@ -288,7 +305,7 @@ This offer type can be used to create just about any custom trade. The items are
 
 ### `sjvt:type_aware_sell_item_for_items` 
 **`buy_1[VillagerType]` + `buy_2[VillagerType]` = `sell[VillagerType]`**  
-Simmilar to above, however gives the ability to dynamically change in regards to villager type.
+Simmilar to above, however gives the ability to dynamically change trade items in regards to villager type.
 #### Example
 ```json
 {
