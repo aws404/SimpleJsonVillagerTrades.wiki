@@ -17,7 +17,7 @@ With the `type` being one of the following:
 | [`minecraft:process_item`](#minecraftprocess_item) | `price`x Emeralds + `second_count`x `item` = `sell_count`x `sell_item` | This offer type is intended to transform one item into another at the cost of emeralds. |
 | [`minecraft:sell_enchanted_tool`](#minecraftsell_enchanted_tool) | (`base_price` + Enchantment Scaled Extra)x Emeralds = 1x `item` (Randomly Enchanted) | This offer type allows players to buy a randomly enchanted tool, with prices scaled by the enchantment levels. |
 | [`minecraft:type_aware_buy_for_one_emerald`](#minecrafttype_aware_buy_for_one_emerald) | `count`x `items[VillagerType]`= 1x Emerald | This offer type allows players to sell an item which is determined by the villager type, in exchange for one emerald. |
-| [`minecraft:set_potion_holding_item`](#minecraftset_potion_holding_item) | `price`x Emeralds + `second_count`x `arrow` = `sell_count`x `tipped_arrow` (Random Potion Effect) | This offer type is intended for selling tipped arrows. |
+| [`minecraft:sell_potion_holding_item`](#minecraftsell_potion_holding_item) | `price`x Emeralds + `second_count`x `arrow` = `sell_count`x `tipped_arrow` (Random Potion Effect) | This offer type is intended for selling tipped arrows. |
 | [`minecraft:enchant_book`](#minecraftenchant_book) | Enchantment Scaled Cost x Emeralds + 1x Book = 1x Enchanted Book (Randomly Enchanted) | This offer type allows players to buy a randomly enchanted book in exchange for 1x book plus a number of emeralds scaled to the level of the enchantments. |
 | [`minecraft:sell_map`](#minecraftsell_map) | `price`x Emeralds + 1x Compass = 1x Exploration Map | This offer allows merchants to sell Exploration maps with defined properties. |
 | [`minecraft:sell_dyed_armor`](#minecraftsell_dyed_armor) | `price`x Emeralds = 1x `item` (Randomly Dyed) | This offer allows merchants to sell randomly dyed leather armor. |
@@ -180,13 +180,13 @@ This offer type allows players to sell an item which is determined by the villag
 
 ***
 
-### `minecraft:set_potion_holding_item` 
+### `minecraft:sell_potion_holding_item` 
 **`price`x Emeralds + `second_count`x `arrow` = `sell_count`x `tipped_arrow` (Random Potion Effect)**  
 This offer type is intended for selling tipped arrows.
 #### Example
 ```json
 {
-  "type": "minecraft:set_potion_holding_item",
+  "type": "minecraft:sell_potion_holding_item",
   "second_count": 6,
   "price": 10
 }
