@@ -228,19 +228,21 @@ This offer allows merchants to sell Exploration maps with defined properties.
 ```json
 {
   "type": "minecraft:sell_map",
-  "price": 10,
-  "feature": "minecraft:mineshaft",
-  "icon": "blue_marker",
-  "max_uses": 1,
-  "experience": 10
+  "price": 5,
+  "name_key": "filled_map.ruined_portal",  
+  "feature_tag": "minecraft:ruined_portal",
+  "icon": "target_x",
+  "max_uses": 10,
+  "experience": 2
 }
 ```
 #### Options
 | Name | Type | Description | Default |
 | ---- | ---- | ----------- | ------- |
 | `price` | int | The number of emeralds required per trade | 1 |
-| `feature` | Identifier | The ID of the feature the map should point to | `minecraft:mansion` |
-| `icon` | MapIcon | The map icon type to display at the feature | `MANSION` |
+| `name_key` | String | The translation key of the map item | - |
+| `feature_tag` | Identifier | The ID of a tag of features the map should point to | - |
+| `icon` | MapIcon | The map icon type to display at the feature | - |
 | `max_uses` | int | The maximum number of trades until the merchant has to restock | 12 |
 | `experience` | int | The experience that the villager will gain per trade | 2 |
 
